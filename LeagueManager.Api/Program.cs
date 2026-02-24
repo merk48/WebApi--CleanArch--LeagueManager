@@ -1,0 +1,28 @@
+using LeagueManager.Application;
+using LeagueManager.Infrastructure;
+using LeagueManager.Persistence;
+using LeagueManager.Presentation;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+
+builder.Services.AddControllers();
+
+builder.Services
+    .AddApplication()
+    .AddInfrastructure()
+    .AddPersistence()
+    .AddPresentation();
+        
+
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
