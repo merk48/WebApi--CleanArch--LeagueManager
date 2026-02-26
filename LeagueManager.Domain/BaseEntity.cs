@@ -2,6 +2,6 @@
 {
     public abstract class BaseEntity: IEntity
     {
-        public Guid Id { get; }
+        public Guid Id { get; set; }
     }
 }
